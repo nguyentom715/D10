@@ -1,0 +1,82 @@
+.tippy-box {
+  font-size: 0.9em;
+}
+
+/* Tooltip box styling for Tippy.js with light-border theme */
+.tippy-box[data-theme~='light-border'] {
+  max-width: 500px;                    /* Limit width */
+  white-space: normal;                 /* Allow line breaks */
+  overflow-wrap: break-word;           /* Break long words */
+  word-wrap: break-word;
+  font-size: 0.9em;                    /* Readable size */
+  padding: 0.75em;                     /* Padding inside tooltip */
+  line-height: 1.4;
+  text-align: left;
+  background-color: white;            /* Light background */
+  color: black;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Soft shadow */
+  z-index: 2147483647 !important;     /* Ensure tooltip is on top of all elements */
+}
+
+/* Tooltip arrow style for light-border theme */
+.tippy-box[data-theme~='light-border'][data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: white;
+}
+.tippy-box[data-theme~='light-border'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-bottom-color: white;
+}
+.tippy-box[data-theme~='light-border'][data-placement^='left'] > .tippy-arrow::before {
+  border-left-color: white;
+}
+.tippy-box[data-theme~='light-border'][data-placement^='right'] > .tippy-arrow::before {
+  border-right-color: white;
+}
+
+/* Optional animation for smooth fade */
+.tippy-box[data-animation='scale'][data-state='visible'] {
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+/* Ensure calendar container allows tooltips to overflow */
+.fc, .view-content, .layout-content {
+  overflow: visible !important;
+  position: relative; /* Needed for overflow fix */
+}
+
+.fc-daygrid-event-dot {
+  display: none !important;
+}
+
+/* Force background color for FullCalendar events */
+.fc-event {
+  /*background-color: #3a87ad !important;
+  border-color: #3a87ad !important; Override - using background color base on the Taxonomy Term ID*/
+  color: #fff !important;
+  padding-left: 5px !important;
+  overflow: hidden;
+}
+
+
+/* Bold only the time */
+.fc-event-time {
+  font-weight: bold;
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 2px;
+   min-width: auto !important; /* Force proper text wrapping */
+  white-space: nowrap;
+  margin-right: 3xp !important; /* Fix the single event title space */
+}
+
+/* Remove bold from title */
+.fc-event-title {
+  font-weight: normal !important;
+  display: block;
+  line-height: 1.2;
+ min-width: auto !important; /* Prevent forced overflow */
+}
+
+.fc-direct-time .fc-daygrid-event .fc-event-time {
+	margin-right: 3xp !important;
+}
